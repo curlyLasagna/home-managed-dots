@@ -7,8 +7,6 @@
         # Personal
         obsidian
         skimpdf
-        iina
-        utm
         gh-dash
         posting
         # Work
