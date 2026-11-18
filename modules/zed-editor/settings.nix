@@ -14,8 +14,8 @@
           dark = "Catppuccin Mocha";
         };
         theme = {
-          light = "Fleet Light";
-          dark = "Kanagawa Dragon";
+          light = "Modus Operandi";
+          dark = "Kanagawa";
         };
 
         indent_guides = {
@@ -28,10 +28,10 @@
         cursor_blink = false;
         relative_line_numbers = "enabled";
 
-        ui_font_size = 13;
+        ui_font_size = 15;
         ui_font_family = ".ZedSans";
         buffer_font_family = "ZedMono Nerd Font Mono";
-        buffer_font_size = 13.0;
+        buffer_font_size = 14.0;
         buffer_font_weight = 350;
         buffer_font_features.liga = true;
 
