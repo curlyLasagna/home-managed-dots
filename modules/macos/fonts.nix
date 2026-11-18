@@ -14,7 +14,7 @@
             borg-sans-mono
             alegreya
             julia-mono
-            ioskeley-mono.normal
+            ioskeley-mono.nf
           ];
         }
       )
