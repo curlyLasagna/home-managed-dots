@@ -13,6 +13,11 @@
         };
 
         Nix.language_servers = [ "nixd" ];
+
+        LaTeX.language_servers = [
+          "texpresso-lsp"
+          "texlab"
+        ];
       };
     };
 }

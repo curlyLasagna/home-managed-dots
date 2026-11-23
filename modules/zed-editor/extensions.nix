@@ -9,6 +9,8 @@
         "catppucin-icons"
         "catppucin"
         "nix"
+        "latex"
+        "texpresso"
       ];
     };
 }

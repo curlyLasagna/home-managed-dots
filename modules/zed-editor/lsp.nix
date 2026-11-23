@@ -1,9 +1,44 @@
 { ... }:
 {
   flake.homeModules."zed-editor" =
-    { ... }:
+    { pkgs, ... }:
+    let
+      texpressoTonic = pkgs.writeShellScriptBin "texpresso-tonic" ''
+        args=()
+        for arg in "$@"; do
+          if [ "$arg" != "-k" ]; then
+            args+=("$arg")
+          fi
+        done
+        exec "${pkgs.texpresso}/bin/texpresso-xetex" "''${args[@]}"
+      '';
+      texpresso = pkgs.symlinkJoin {
+        name = "texpresso-wrapped";
+        paths = [
+          pkgs.texpresso
+          texpressoTonic
+        ];
+      };
+    in
     {
       programs.zed-editor.userSettings.lsp = {
+        texpresso-lsp = {
+          initialization_options = {
+            texpresso_path = "${texpresso}/bin/texpresso";
+          };
+          settings = {
+            preview_follow_cursor = true;
+          };
+        };
+        texlab = {
+          settings = {
+            texlab = {
+              build = {
+                onSave = false;
+              };
+            };
+          };
+        };
         biome = {
           settings = {
             require_config_file = true;
