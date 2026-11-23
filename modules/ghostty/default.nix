@@ -23,7 +23,7 @@
         window-padding-y = 2
         window-inherit-working-directory = true
 
-        theme = Lovelace
+        theme = light:3024 Day,dark:Lovelace
 
         shell-integration-features = no-cursor
         cursor-style = block
