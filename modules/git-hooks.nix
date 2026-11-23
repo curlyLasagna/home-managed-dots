@@ -11,7 +11,7 @@
       checks.pre-commit-check = inputs.git-hooks.lib.${system}.run {
         src = ../.;
         hooks = {
-          nixfmt-rfc-style.enable = true;
+          nixfmt.enable = true;
 
           flake-check = {
             enable = true;
