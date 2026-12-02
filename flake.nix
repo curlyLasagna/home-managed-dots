@@ -12,11 +12,6 @@
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
-    # alacritty-themes = {
-    #   url = "github:alacritty/alacritty-theme";
-    #   flake = false;
-    # };
-
     peon-ping.url = "github:PeonPing/peon-ping";
 
     git-hooks = {
@@ -29,6 +24,12 @@
     hunk = {
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
 
   };

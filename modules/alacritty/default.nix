@@ -1,15 +1,23 @@
-{ inputs, ... }:
+{ ... }:
 {
   flake.homeModules."alacritty" =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      themes = inputs.alacritty-themes;
       useMultiplexer = config.myHost.multiplexer != "none";
+      isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
     in
     {
       programs.alacritty = {
         enable = true;
         settings = {
+          general.import = [
+            "${pkgs.alacritty-theme}/share/alacritty-theme/hatsunemiku.toml"
+          ];
           terminal.shell = {
             program = "${pkgs.${config.myHost.defaultShell}}/bin/${config.myHost.defaultShell}";
             args =
@@ -34,9 +42,11 @@
             startup_mode = "Windowed";
             dynamic_padding = true;
             dynamic_title = true;
-            option_as_alt = "Both";
-            decorations = "Buttonless";
+            decorations = if isDarwin then "Buttonless" else "None";
             decorations_theme_variant = "Dark";
+          }
+          // lib.optionalAttrs isDarwin {
+            option_as_alt = "Both";
           };
           font = {
             normal = {
@@ -46,15 +56,7 @@
             size = 14;
           };
           selection.save_to_clipboard = true;
-          general.import = [ "${config.xdg.configFile."alacritty/theme.toml".source}" ];
         };
       };
-
-      xdg.configFile."alacritty/theme.toml".source =
-        let
-          themeName = "hatsunemiku";
-          ext = "toml";
-        in
-        "${themes}/themes/${themeName}.${ext}";
     };
 }

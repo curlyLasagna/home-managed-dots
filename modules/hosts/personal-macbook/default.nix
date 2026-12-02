@@ -57,27 +57,9 @@ in
         }
       )
       # Modules
-      hm.spell
-      hm.lua
-      hm.markdown
-      hm.nix
-      hm.core
-      hm.yaml
-      hm.fish
-      hm.starship
-      hm.zsh
-      hm.direnv
-      hm.yazi
-      hm.herdr
-      hm.docker
-      hm.eza
-      hm.fzf
-      hm.git
-      hm.lazygit
-      hm.zoxide
+      hm.cli
+      hm.fonts
       hm.macos
-      hm.hunk
-      hm.javascript
       # Personal specific
       hm.tex
       hm."personal-packages"

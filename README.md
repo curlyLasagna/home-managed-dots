@@ -1,6 +1,6 @@
 # ❄️ Home-manager managed dotfiles ❄️
 
-Home-manager config for macOS (Apple Silicon), Linux, and WSL.
+Home-manager config for macOS (Apple Silicon) and Linux.
 > Home is where your dots is :)
 
 
@@ -27,7 +27,7 @@ This flake exposes these Home Manager configurations:
 
 - `personal-macbook`: MacBook for personal and work use
 - `secured-linux`: powerful Linux desktop
-- `wsl`: WSL on an x86 Windows laptop
+- `personal-arch`: native Arch Linux host with MangoWM, Waybar, Alacritty, and Zathura
 
 ## Apply Configuration
 
@@ -45,12 +45,12 @@ nix run home-manager/master -- switch --flake .#personal-macbook
 
 Replace `personal-macbook` with the host you want.
 
-### WSL
+### Arch Linux (`personal-arch`)
 
-Use `.#wsl` for CLI-focused configuration (Windows handles GUI apps).
+Use `.#personal-arch` for the native Arch Linux desktop configuration.
 
 ```sh
-nix run home-manager/master -- switch --flake .#wsl
+nix run home-manager/master -- switch --flake .#personal-arch
 ```
 
 ### macOS

@@ -19,7 +19,7 @@
           };
           fill.symbol = " ";
           shell = {
-            fish_indicator = "🐟";
+            fish_indicator = "fish";
             zsh_indicator = "Z";
             nu_indicator = "Nu";
             style = "dimmed";
