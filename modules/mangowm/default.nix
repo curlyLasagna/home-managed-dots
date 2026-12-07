@@ -193,13 +193,15 @@
             "SUPER,d,spawn,fuzzel"
             "SUPER,v,spawn_shell,cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
             "SUPER,Return,spawn,alacritty"
+            ''SUPER,s,spawn_shell,g=$(slurp) && grim -g "$g" - | wl-copy''
+            "SUPER+CTRL,q,spawn,${waylockLock}"
 
             # Exit
             "SUPER+SHIFT,q,quit"
             "SUPER,q,killclient,"
 
             # Workspace overview
-            "SUPER,Tab,toggleworkspaceoverview,all"
+            "SUPER,Tab,toggleworkspaceoverview,occupied"
             "ALT,Tab,overcircle,next"
 
             # Switch window focus
@@ -218,7 +220,7 @@
             "SUPER,g,toggleglobal,"
             "SUPER,backslash,togglefloating,"
             "SUPER,a,togglemaximizescreen,"
-            "SUPER,i,minimized,"
+            "SUPER,m,minimized,"
             "SUPER,o,toggleoverlay,"
             "SUPER+SHIFT,I,restore_minimized"
             "ALT,z,toggle_scratchpad"
@@ -237,27 +239,16 @@
             "SUPER+Alt,Left,tagmon,left"
             "SUPER+Alt,Right,tagmon,right"
 
-            # Move floating window
-            "CTRL+SHIFT,Up,movewin,+0,-50"
-            "CTRL+SHIFT,Down,movewin,+0,+50"
-            "CTRL+SHIFT,Left,movewin,-50,+0"
-            "CTRL+SHIFT,Right,movewin,+50,+0"
-
-            # Resize floating window
-            "CTRL+ALT,Up,resizewin,+0,-50"
-            "CTRL+ALT,Down,resizewin,+0,+50"
-            "CTRL+ALT,Left,resizewin,-50,+0"
-            "CTRL+ALT,Right,resizewin,+50,+0"
-
-            # System
+            # Display
             "NONE,XF86MonBrightnessUp,spawn,brightnessctl set +10%"
             "NONE,XF86MonBrightnessDown,spawn,brightnessctl set 10%-"
+            # Audio
             "NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
             "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
             "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
           ];
 
-          # Mouse Button Bindings
+          # Modifier + mouse
           mousebind = [
             "SUPER,btn_left,moveresize,curmove"
             "SUPER,btn_right,moveresize,curresize"
@@ -287,8 +278,9 @@
             "animation_type_close:zoom,layer_name:rofi"
           ];
 
-          # Autostart
+          # Autostart applications
           exec_once = [
+            "kanshi"
             "waybar"
             "wl-paste --type text --watch cliphist store"
             "wl-paste --type image --watch cliphist store"
