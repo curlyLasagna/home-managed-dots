@@ -1,7 +1,10 @@
 { ... }:
 {
   flake.homeModules."fuzzel" =
-    { ... }:
+    { config, ... }:
+    let
+      palette = config.myHost.colorscheme.palette;
+    in
     {
       programs.fuzzel = {
         enable = true;
@@ -15,18 +18,17 @@
             width = 45;
           };
 
-          # Kanagawa Wave
           colors = {
-            background = "1f1f28f2";
-            text = "dcd7baff";
-            prompt = "7e9cd8ff";
-            placeholder = "727169ff";
-            input = "dcd7baff";
-            match = "e6c384ff";
-            selection = "223249ff";
-            selection-text = "dcd7baff";
-            selection-match = "7e9cd8ff";
-            border = "7e9cd8ff";
+            background = "${palette.bg}f2";
+            text = "${palette.fg}ff";
+            prompt = "${palette.accent}ff";
+            placeholder = "${palette.muted}ff";
+            input = "${palette.fg}ff";
+            match = "${palette.yellow}ff";
+            selection = "${palette.selection}ff";
+            selection-text = "${palette.fg}ff";
+            selection-match = "${palette.accent}ff";
+            border = "${palette.accent}ff";
           };
 
           border = {

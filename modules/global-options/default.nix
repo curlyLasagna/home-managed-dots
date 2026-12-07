@@ -1,8 +1,13 @@
-{ lib, ... }:
+{ config, lib, ... }:
+let
+  hm = config.flake.homeModules;
+in
 {
   flake.homeModules."global-options" =
     { config, ... }:
     {
+      imports = [ hm.colorscheme ];
+
       options.myHost = {
         git = {
           name = lib.mkOption {

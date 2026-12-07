@@ -1,7 +1,47 @@
-{ ... }:
+{ lib, ... }:
+let
+  hexDigits = {
+    "0" = 0;
+    "1" = 1;
+    "2" = 2;
+    "3" = 3;
+    "4" = 4;
+    "5" = 5;
+    "6" = 6;
+    "7" = 7;
+    "8" = 8;
+    "9" = 9;
+    "a" = 10;
+    "b" = 11;
+    "c" = 12;
+    "d" = 13;
+    "e" = 14;
+    "f" = 15;
+  };
+
+  hexByte =
+    s:
+    let
+      lower = lib.toLower s;
+    in
+    16 * hexDigits.${builtins.substring 0 1 lower} + hexDigits.${builtins.substring 1 1 lower};
+
+  toRgb =
+    hex:
+    let
+      r = toString (hexByte (builtins.substring 0 2 hex));
+      g = toString (hexByte (builtins.substring 2 2 hex));
+      b = toString (hexByte (builtins.substring 4 2 hex));
+    in
+    "${r}, ${g}, ${b}";
+in
 {
   flake.homeModules."waybar" =
-    { ... }:
+    { config, ... }:
+    let
+      palette = config.myHost.colorscheme.palette;
+      cssRgba = color: alpha: "rgba(${toRgb palette.${color}}, ${toString alpha})";
+    in
     {
       programs.waybar = {
         enable = true;
@@ -14,6 +54,7 @@
             modules-left = [
               "mango/workspaces"
               "mango/layout"
+              "wlr/taskbar"
             ];
             modules-right = [
               "wireplumber"
@@ -25,13 +66,25 @@
 
             "mango/workspaces" = {
               format = "{value}";
-              current-only = true;
+              hide-empty = true;
               on-click = "activate";
             };
             "mango/layout" = {
               format = "{symbol}";
-              format-T = "tile";
-              format-M = "monocle";
+            };
+            "wlr/taskbar" = {
+              format = "{name} {short_state}";
+              tooltip-format = "{title} ({state})";
+              active-only = true;
+              bar-css-states = true;
+              on-click = "activate";
+              on-click-middle = "close";
+              on-click-right = "maximize";
+              rewrite = {
+                "(.+) A" = "$1";
+                "(.+) [A-Za-z]*M[A-Za-z]*" = "$1 [max]";
+                "(.+) [A-Za-z]*F[A-Za-z]*" = "$1 [full]";
+              };
             };
 
             wireplumber = {
@@ -65,11 +118,14 @@
             min-height: 0;
           }
 
-          /* Kanagawa Wave */
           window#waybar {
-            background-color: rgba(31, 31, 40, 0.94);
-            border-bottom: 2px solid #54546d;
-            color: #dcd7ba;
+            background-color: ${cssRgba "bg" "0.94"};
+            border-bottom: 2px solid #${palette.border};
+            color: #${palette.fg};
+          }
+
+          window#waybar.toplevel-maximized {
+            border-bottom-color: #${palette.green};
           }
 
           button {
@@ -80,25 +136,41 @@
 
           #workspaces button {
             padding: 4px 12px;
-            color: #dcd7ba;
+            color: #${palette.fg};
             background-color: transparent;
           }
 
           #workspaces button.active {
-            background-color: #223249;
-            box-shadow: inset 0 -2px #7e9cd8;
-            color: #dcd7ba;
+            background-color: #${palette.selection};
+            box-shadow: inset 0 -2px #${palette.accent};
+            color: #${palette.fg};
             font-weight: bold;
           }
 
           #workspaces button.urgent {
-            background-color: #e82424;
-            color: #dcd7ba;
+            background-color: #${palette.red};
+            color: #${palette.fg};
           }
 
           #layout {
             padding: 4px 10px;
-            color: #7e9cd8;
+            color: #${palette.accent};
+          }
+
+          #taskbar button {
+            padding: 4px 10px;
+            color: #${palette.fg};
+            background-color: transparent;
+          }
+
+          #taskbar button.maximized {
+            color: #${palette.green};
+            box-shadow: inset 0 -2px #${palette.green};
+            font-weight: bold;
+          }
+
+          #taskbar button.minimized {
+            color: #${palette.muted};
           }
 
           #wireplumber,
@@ -107,21 +179,21 @@
           #battery,
           #clock {
             padding: 4px 12px;
-            color: #dcd7ba;
+            color: #${palette.fg};
           }
 
           #wireplumber.muted {
-            color: #727169;
+            color: #${palette.muted};
           }
 
           #network.disconnected,
           #battery.critical:not(.charging) {
-            color: #e82424;
+            color: #${palette.red};
           }
 
           #battery.charging,
           #battery.plugged {
-            color: #98bb6c;
+            color: #${palette.green};
           }
         '';
       };

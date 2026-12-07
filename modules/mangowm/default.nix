@@ -9,6 +9,20 @@
     }:
     let
       cfg = config.wayland.windowManager.mango;
+      palette = config.myHost.colorscheme.palette;
+      barDecorate = {
+        corner_radius = 0;
+        border_width = 1;
+        border_color = "0x${palette.border}ff";
+        bg_color = "0x${palette.bg}ff";
+        fg_color = "0x${palette.fg}ff";
+        focus_bg_color = "0x${palette.selection}ff";
+        focus_fg_color = "0x${palette.accent}ff";
+        font_desc = "ZedMono Nerd Font 12";
+        padding_x = 8;
+        padding_y = 2;
+      };
+      waylockLock = "waylock -init-color 0x${palette.bg} -input-color 0x${palette.selection} -input-alt-color 0x${palette.overlay} -fail-color 0x${palette.red}";
       mangoLib = import "${inputs.mango}/nix/lib.nix" lib;
       configText =
         lib.optionalString (cfg.settings != { }) (
@@ -36,7 +50,7 @@
           shadows_blur = 15;
           shadows_position_x = 0;
           shadows_position_y = 0;
-          shadows_color = "0x000000ff";
+          shadows_color = "0x${palette.shadow}ff";
 
           # Opacity
           focused_opacity = "1.0";
@@ -71,21 +85,20 @@
             no_radius = 1;
           };
 
-          # Tab Bar (Kanagawa Wave)
+          # Tab, Group & Title Message Bars
           tab_bar = {
             height = 28;
-            decorate = {
-              corner_radius = 0;
-              border_width = 1;
-              border_color = "0x54546dff";
-              bg_color = "0x1f1f28ff";
-              fg_color = "0xdcd7baff";
-              focus_bg_color = "0x223249ff";
-              focus_fg_color = "0x7e9cd8ff";
-              font_desc = "ZedMono Nerd Font 12";
-              padding_x = 8;
-              padding_y = 2;
-            };
+            decorate = barDecorate;
+          };
+          group_bar = {
+            height = 28;
+            button_color = "0x${palette.accent}ff";
+            decorate = barDecorate;
+          };
+          title_message_bar = {
+            height = 52;
+            gap = 20;
+            decorate = barDecorate;
           };
 
           # Overview
@@ -95,8 +108,6 @@
           overview_gap_inner = 5;
           overview_gap_outer = 30;
           overcircle_center_ratio = "0.5";
-          title_message_bar_height = 52;
-          title_message_bar_gap = 20;
           workspace_overview = {
             border_width = 2;
             gap = 5;
@@ -159,18 +170,18 @@
           scratchpad_width_ratio = "0.8";
           scratchpad_height_ratio = "0.9";
           border_px = 4;
-          root_color = "0x1f1f28ff";
-          border_color = "0x54546dff";
-          drop_color = "0x98bb6c55";
-          split_color = "0xe6c384ff";
-          focus_color = "0x7e9cd8ff";
-          maximized_screen_color = "0x98bb6cff";
-          urgent_color = "0xe82424ff";
-          scratchpad_color = "0x7aa89fff";
-          global_color = "0x957fb8ff";
-          overlay_color = "0x2d4f67ff";
+          root_color = "0x${palette.bg}ff";
+          border_color = "0x${palette.border}ff";
+          drop_color = "0x${palette.green}55";
+          split_color = "0x${palette.yellow}ff";
+          focus_color = "0x${palette.accent}ff";
+          maximized_screen_color = "0x${palette.green}ff";
+          urgent_color = "0x${palette.red}ff";
+          scratchpad_color = "0x${palette.cyan}ff";
+          global_color = "0x${palette.magenta}ff";
+          overlay_color = "0x${palette.overlay}ff";
 
-          # Tag Rules
+          # Tile layout by default
           tag_rule = builtins.genList (i: "id:${toString (i + 1)},layout_name:tile") 9;
 
           # Key Bindings
