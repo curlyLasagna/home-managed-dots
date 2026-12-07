@@ -56,6 +56,7 @@ in
           # (waybar & mango upstream HM options are non-nullable, so emptyDirectory avoids installing them.)
           programs.alacritty.package = null;
           programs.fuzzel.package = null;
+          programs.zathura.package = null;
           programs.waybar.package = pkgs.emptyDirectory;
           wayland.windowManager.mango.package = pkgs.emptyDirectory;
 
