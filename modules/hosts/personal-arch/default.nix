@@ -81,6 +81,8 @@ in
       # Shared CLI & fonts
       hm.cli
       hm.fonts
+      # Host specific
+      hm."personal-arch-packages"
       # Terminal & desktop
       hm.alacritty
       hm.fuzzel
