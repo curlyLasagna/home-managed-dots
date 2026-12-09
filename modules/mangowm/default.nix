@@ -277,7 +277,6 @@
 
           # Autostart applications
           exec_once = [
-            "kanshi"
             "waybar"
             "wl-paste --type text --watch cliphist store"
             "wl-paste --type image --watch cliphist store"
