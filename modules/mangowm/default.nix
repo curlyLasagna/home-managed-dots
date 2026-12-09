@@ -249,10 +249,7 @@
           ];
 
           # Modifier + mouse
-          mousebind = [
-            "SUPER,btn_left,moveresize,curmove"
-            "SUPER,btn_right,moveresize,curresize"
-          ];
+          mousebind = "SUPER,btn_right,moveresize,curresize";
 
           # Axis Bindings
           axisbind = [
