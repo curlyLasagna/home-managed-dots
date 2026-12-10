@@ -23,6 +23,15 @@
         padding_y = 2;
       };
       waylockLock = "waylock -init-color 0x${palette.bg} -input-color 0x${palette.selection} -input-alt-color 0x${palette.overlay} -fail-color 0x${palette.red}";
+      bemenuOpts = config.home.sessionVariables.BEMENU_OPTS or "";
+      bemenuRun = pkgs.writeShellScript "mango-bemenu-run" ''
+        ${lib.optionalString (bemenuOpts != "") "export BEMENU_OPTS=${lib.escapeShellArg bemenuOpts}"}
+        exec bemenu-run
+      '';
+      bemenuClip = pkgs.writeShellScript "mango-bemenu-clip" ''
+        ${lib.optionalString (bemenuOpts != "") "export BEMENU_OPTS=${lib.escapeShellArg bemenuOpts}"}
+        cliphist list | bemenu -l '12 up' -p 'clipboard' | cliphist decode | wl-copy
+      '';
       mangoLib = import "${inputs.mango}/nix/lib.nix" lib;
       configText =
         lib.optionalString (cfg.settings != { }) (
@@ -190,8 +199,8 @@
             "SUPER,r,reload_config"
 
             # Menu and terminal
-            "SUPER,d,spawn,fuzzel"
-            "SUPER,v,spawn_shell,cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
+            "SUPER,d,spawn,${bemenuRun}"
+            "SUPER,v,spawn,${bemenuClip}"
             "SUPER,Return,spawn,alacritty"
             ''SUPER,s,spawn_shell,g=$(slurp) && grim -g "$g" - | wl-copy''
             "SUPER+CTRL,q,spawn,${waylockLock}"
@@ -200,9 +209,10 @@
             "SUPER+SHIFT,q,quit"
             "SUPER,q,killclient,"
 
-            # Workspace overview
+            # Workspace
             "SUPER,Tab,toggleworkspaceoverview,occupied"
-            "ALT,Tab,overcircle,next"
+            "SUPER,bracketleft,viewtoleft_have_client"
+            "SUPER,bracketright,viewtoright_have_client"
 
             # Switch window focus
             "SUPER,h,focusdir,left"
@@ -251,12 +261,6 @@
           # Modifier + mouse
           mousebind = "SUPER,btn_right,moveresize,curresize";
 
-          # Axis Bindings
-          axisbind = [
-            "SUPER,UP,viewtoleft_have_client"
-            "SUPER,DOWN,viewtoright_have_client"
-          ];
-
           # Gesture Bindings
           gesturebind = [
             "none,left,3,focusdir,left"
@@ -267,12 +271,6 @@
             "none,left,4,viewnext_have_client"
             "none,up,4,enteroverview"
             "none,down,4,leaveoverview"
-          ];
-
-          # Layer Rules
-          layer_rule = [
-            "animation_type_open:zoom,layer_name:rofi"
-            "animation_type_close:zoom,layer_name:rofi"
           ];
 
           # Autostart applications

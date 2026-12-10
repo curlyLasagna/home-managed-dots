@@ -55,7 +55,7 @@ in
           # Manage configs only; binaries are installed via pacman on Arch Linux.
           # (waybar, mango & kanshi upstream HM options are non-nullable, so emptyDirectory avoids installing them.)
           programs.alacritty.package = null;
-          programs.fuzzel.package = null;
+          programs.bemenu.package = null;
           programs.zathura.package = null;
           programs.waybar.package = pkgs.emptyDirectory;
           wayland.windowManager.mango.package = pkgs.emptyDirectory;
@@ -86,7 +86,7 @@ in
       hm."personal-arch-packages"
       # Terminal & desktop
       hm.alacritty
-      hm.fuzzel
+      hm.bemenu
       hm.kanshi
       hm.mangowm
       hm.waybar

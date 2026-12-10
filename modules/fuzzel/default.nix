@@ -10,7 +10,7 @@
         enable = true;
         settings = {
           main = {
-            font = "ZedMono Nerd Font:size=13";
+            font = "ZedMono Nerd Font:size=12";
             terminal = "alacritty -e";
             layer = "overlay";
             prompt = "\"> \"";
